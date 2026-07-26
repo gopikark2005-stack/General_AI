@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <span class="badge">Prompt Engineering · Major Project</span>
+    <h1>Your Own <span class="grad">AI Assistant</span></h1>
+    <p class="lead">
+      A web-based assistant that answers questions, summarizes text, sparks
+      creative writing and offers practical advice — powered by carefully
+      engineered prompts.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('assistant') }}">Launch the Assistant →</a>
+      <a class="btn btn-ghost" href="{{ url_for('prompts') }}">View Prompt Library</a>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="chat-bubble bubble-in">What is the capital of France?</div>
+    <div class="chat-bubble bubble-out">The capital of France is Paris. 🇫🇷</div>
+    <div class="chat-bubble bubble-in">Summarize this article for me…</div>
+    <div class="chat-bubble bubble-out">Here are the key points ✨</div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">What can it do?</h2>
+  <p class="section-sub">Four distinct functions, each driven by three engineered prompts.</p>
+  <div class="card-grid">
+    {% for key, fn in library.items() %}
+    <a class="feature-card" href="{{ url_for('assistant', function=key) }}">
+      <div class="feature-icon">{{ fn.icon }}</div>
+      <h3>{{ fn.label }}</h3>
+      <p>{{ fn.description }}</p>
+      <span class="feature-link">Try it →</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section how">
+  <h2 class="section-title">How it works</h2>
+  <div class="steps">
+    <div class="step"><span class="step-num">1</span><h4>Choose a function</h4><p>Pick what you need: answers, summaries, creativity or advice.</p></div>
+    <div class="step"><span class="step-num">2</span><h4>Select a prompt style</h4><p>Each function has three engineered prompts with different tone and detail.</p></div>
+    <div class="step"><span class="step-num">3</span><h4>Get your response</h4><p>The engineered prompt drives the AI (or the built-in offline engine).</p></div>
+    <div class="step"><span class="step-num">4</span><h4>Give feedback</h4><p>Tell us if it helped — feedback powers the analytics dashboard.</p></div>
+  </div>
+</section>
+{% endblock %}

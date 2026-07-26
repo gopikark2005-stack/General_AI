@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Prompt Library{% endblock %}
+
+{% block content %}
+<h1 class="page-title">🧩 Prompt Library</h1>
+<p class="page-sub">
+  The heart of this Prompt Engineering project: three carefully engineered
+  prompts for each of the assistant's functions, varying in length,
+  specificity, tone and context.
+</p>
+
+{% for key, fn in library.items() %}
+<section class="prompt-section">
+  <h2 class="prompt-section-title">{{ fn.icon }} {{ fn.label }}</h2>
+  <p class="prompt-section-desc">{{ fn.description }}</p>
+  <div class="prompt-cards">
+    {% for p in fn.prompts %}
+    <article class="prompt-card">
+      <header>
+        <h3>{{ p.name }}</h3>
+        <span class="pill">{{ p.style }}</span>
+      </header>
+      <pre class="prompt-template">{{ p.template }}</pre>
+    </article>
+    {% endfor %}
+  </div>
+  <a class="btn btn-ghost small" href="{{ url_for('assistant', function=key) }}">
+    Try {{ fn.label }} →
+  </a>
+</section>
+{% endfor %}
+{% endblock %}

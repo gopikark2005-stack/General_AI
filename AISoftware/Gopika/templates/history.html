@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+
+{% block content %}
+<h1 class="page-title">🕓 Interaction History</h1>
+<p class="page-sub">The last 100 requests handled by the assistant.</p>
+
+{% if rows %}
+<div class="history-list">
+  {% for r in rows %}
+  <article class="history-item">
+    <header class="history-head">
+      <span class="tag tag-{{ r['mode'] }}">{{ r['mode'] }}</span>
+      <span class="history-fn">{{ nav_functions[r['function_key']].icon if r['function_key'] in nav_functions else '•' }}
+        {{ nav_functions[r['function_key']].label if r['function_key'] in nav_functions else r['function_key'] }}</span>
+      <span class="history-prompt">Prompt: “{{ r['prompt_name'] }}”</span>
+      <span class="history-time">{{ r['created_at'] }}</span>
+      {% if r['helpful'] == 1 %}<span class="chip chip-yes">👍 helpful</span>
+      {% elif r['helpful'] == 0 %}<span class="chip chip-no">👎 not helpful</span>{% endif %}
+    </header>
+    <div class="history-io">
+      <div class="io-block">
+        <span class="io-label">Input</span>
+        <p>{{ r['user_input'] }}</p>
+      </div>
+      <div class="io-block">
+        <span class="io-label">Response</span>
+        <p>{{ r['response'] }}</p>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty big">No interactions yet. <a href="{{ url_for('assistant') }}">Start using the assistant →</a></p>
+{% endif %}
+{% endblock %}

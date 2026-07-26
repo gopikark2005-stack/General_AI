@@ -1,0 +1,8 @@
+Flask==3.0.3
+gunicorn==22.0.0
+python-dotenv==1.0.1
+# Optional — only needed if you enable live AI responses via OPENAI_API_KEY:
+# openai==1.51.0
+# truststore — lets Python use the OS certificate store (fixes SSL errors
+# behind antivirus/corporate networks); harmless if unused:
+# truststore==0.9.2

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="page-title">📊 Analytics Dashboard</h1>
+<p class="page-sub">Usage and feedback statistics for the AI Assistant.</p>
+
+<div class="stat-row">
+  <div class="stat-card">
+    <div class="stat-value">{{ total }}</div>
+    <div class="stat-label">Total interactions</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ fb_total }}</div>
+    <div class="stat-label">Feedback responses</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">
+      {% if satisfaction is not none %}{{ satisfaction }}%{% else %}—{% endif %}
+    </div>
+    <div class="stat-label">Satisfaction rate</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">👍 {{ yes }} · 👎 {{ no }}</div>
+    <div class="stat-label">Helpful vs. not</div>
+  </div>
+</div>
+
+<div class="dash-grid">
+  <section class="dash-panel">
+    <h2>Usage by function</h2>
+    {% if func_stats %}
+      {% for f in func_stats %}
+      <div class="bar-row">
+        <div class="bar-label">{{ f.icon }} {{ f.label }}</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width: {{ f.pct if f.pct > 3 else 3 }}%"></div>
+        </div>
+        <div class="bar-value">{{ f.count }} ({{ f.pct }}%)</div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="empty">No interactions yet. <a href="{{ url_for('assistant') }}">Try the assistant →</a></p>
+    {% endif %}
+  </section>
+
+  <section class="dash-panel">
+    <h2>Satisfaction</h2>
+    {% if fb_total %}
+    <div class="donut" style="--pct: {{ satisfaction }}">
+      <div class="donut-hole">{{ satisfaction }}%</div>
+    </div>
+    <p class="donut-caption">{{ yes }} helpful of {{ fb_total }} responses</p>
+    {% else %}
+    <p class="empty">No feedback collected yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="dash-panel wide">
+    <h2>Top prompts used</h2>
+    {% if prompt_usage %}
+    <table class="data-table">
+      <thead><tr><th>Prompt style</th><th>Times used</th></tr></thead>
+      <tbody>
+        {% for p in prompt_usage %}
+        <tr><td>{{ p.prompt_name }}</td><td>{{ p.c }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">No prompt usage recorded yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}About & Documentation{% endblock %}
+
+{% block content %}
+<h1 class="page-title">📘 About &amp; Documentation</h1>
+
+<section class="doc">
+  <h2>Project Overview</h2>
+  <p>
+    <strong>AI Assistant Development</strong> is a major project for Prompt
+    Engineering. It is a web-based AI Assistant, built with Python and Flask,
+    that performs several distinct tasks based on user prompts. It demonstrates
+    how carefully engineered prompts guide an AI model to produce useful,
+    relevant responses.
+  </p>
+
+  <h2>Functions</h2>
+  <ul class="doc-list">
+    <li>❓ <strong>Answer Questions</strong> — factual answers from a knowledge base (or a live AI model).</li>
+    <li>📝 <strong>Summarize Text</strong> — a real extractive summarizer that scores sentences by keyword frequency.</li>
+    <li>🎨 <strong>Generate Creative Content</strong> — short stories, poems and idea sparks.</li>
+    <li>💡 <strong>Get Advice</strong> — practical, structured tips on a topic.</li>
+  </ul>
+
+  <h2>Prompt Design</h2>
+  <p>
+    Each function ships with <strong>three engineered prompts</strong> that vary
+    in length, specificity, tone and context. You can inspect them all on the
+    <a href="{{ url_for('prompts') }}">Prompt Library</a> page, and see the exact
+    prompt used for any response via the “See the engineered prompt” toggle.
+  </p>
+
+  <h2>User Interaction</h2>
+  <p>
+    On the <a href="{{ url_for('assistant') }}">Assistant</a> page, users choose
+    a function, pick a prompt style, enter their input, and view a clearly
+    formatted response.
+  </p>
+
+  <h2>Feedback Loop</h2>
+  <p>
+    After every response, users answer “Was this helpful? 👍 / 👎”. Feedback is
+    stored in SQLite and aggregated into a satisfaction rate on the
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>, so prompts can be refined
+    based on real usage.
+  </p>
+
+  <h2>How the System Works</h2>
+  <ol class="doc-list">
+    <li>The browser sends the user's input and chosen prompt to Flask.</li>
+    <li>Flask validates the input and looks up the engineered prompt template.</li>
+    <li>The engine fills the template with the user's text.</li>
+    <li>If an <code>OPENAI_API_KEY</code> is set, the prompt goes to the AI model; otherwise the built-in offline engine responds.</li>
+    <li>The interaction is saved, the response is rendered, and the user can leave feedback.</li>
+  </ol>
+
+  <h2>Two Modes</h2>
+  <p>
+    Current mode: <strong>{{ ai_mode }}</strong>. The app runs fully offline by
+    default (great for demos and grading). Add an OpenAI API key to switch to
+    live AI responses — no code changes required.
+  </p>
+
+  <h2>Future Enhancements</h2>
+  <ul class="doc-list">
+    <li>User accounts so history is personal and private.</li>
+    <li>Support for more AI providers and local models.</li>
+    <li>Prompt A/B testing driven by the feedback data.</li>
+    <li>Export interactions and analytics to CSV/PDF.</li>
+    <li>Voice input and multi-language support.</li>
+  </ul>
+</section>
+{% endblock %}

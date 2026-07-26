@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Assistant{% endblock %}
+
+{% block content %}
+<h1 class="page-title">🤖 AI Assistant</h1>
+<p class="page-sub">Choose a function, pick a prompt style, and enter your input.</p>
+
+<div class="assistant-layout">
+  <!-- Function selector -->
+  <aside class="function-rail">
+    {% for key, fn in library.items() %}
+    <a class="rail-item {{ 'active' if key == selected else '' }}"
+       href="{{ url_for('assistant', function=key) }}">
+      <span class="rail-icon">{{ fn.icon }}</span>
+      <span>{{ fn.label }}</span>
+    </a>
+    {% endfor %}
+  </aside>
+
+  <!-- Interaction panel -->
+  <section class="panel">
+    <div class="panel-head">
+      <span class="panel-icon">{{ selected_fn.icon }}</span>
+      <div>
+        <h2>{{ selected_fn.label }}</h2>
+        <p>{{ selected_fn.description }}</p>
+      </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('assistant', function=selected) }}" class="assistant-form">
+      <label class="field-label">Prompt style</label>
+      <div class="prompt-choices">
+        {% for p in selected_fn.prompts %}
+        <label class="prompt-choice">
+          <input type="radio" name="prompt_index" value="{{ loop.index0 }}"
+                 {{ 'checked' if loop.index0 == prompt_index else '' }} />
+          <span class="prompt-choice-body">
+            <strong>{{ p.name }}</strong>
+            <small>{{ p.style }}</small>
+          </span>
+        </label>
+        {% endfor %}
+      </div>
+
+      <label class="field-label" for="user_input">Your input</label>
+      <textarea id="user_input" name="user_input" rows="6"
+                maxlength="5000"
+                placeholder="{{ selected_fn.placeholder }}">{{ user_input }}</textarea>
+      <div class="form-row">
+        <span class="char-hint"><span id="charCount">0</span> / 5000</span>
+        <button type="submit" class="btn btn-primary">Generate Response →</button>
+      </div>
+    </form>
+
+    {% if result %}
+    <div class="result-card">
+      <div class="result-head">
+        <span class="tag tag-{{ result.mode }}">{{ result.mode }}</span>
+        <span class="result-meta">{{ result.function_label }} · Prompt: “{{ result.prompt_name }}”</span>
+      </div>
+
+      <div class="result-body">{{ result.response }}</div>
+
+      <details class="prompt-reveal">
+        <summary>🔍 See the engineered prompt that was used</summary>
+        <pre>{{ result.engineered_prompt }}</pre>
+      </details>
+
+      <!-- Feedback loop -->
+      <div class="feedback">
+        <span>Was this response helpful?</span>
+        <form method="POST" action="{{ url_for('feedback') }}" class="inline-form">
+          <input type="hidden" name="interaction_id" value="{{ result.id }}" />
+          <button name="helpful" value="1" class="btn btn-yes">👍 Yes</button>
+          <button name="helpful" value="0" class="btn btn-no">👎 No</button>
+        </form>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
